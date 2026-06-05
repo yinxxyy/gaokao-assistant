@@ -997,7 +997,7 @@ var majorsDB = [
 ];
 
 var downloadFiles = [
-    {name:'志翼翱翔高考志愿辅助系统（机构试用版）',url:'https://www.guangyapan.com/s/1907275797558620185_aeytXClUAO4ed4BG',desc:'适合学校、培训机构等团体使用。',iconClass:'school',iconText:'机构'},
+    {name:'志翼翱翔高考志愿辅助系统（机构试用版）',url:' https://pan.baidu.com/s/1EwrLRnbJAUky3cwVDH_KNg?pwd=a4bg',desc:'适合学校、培训机构等团体使用。',iconClass:'school',iconText:'机构'},
     {name:'志翼翱翔高考志愿辅助系统（考生试用版）',url:'https://www.guangyapan.com/s/1907276018703343677_aeytXClUAO4ed4BG',desc:'适合考生个人使用，智能推荐志愿方案。',iconClass:'student',iconText:'考生'},
     {name:'志翼翱翔山东省春考志愿辅助系统（机构试用版）',url:'https://www.guangyapan.com/s/1907276195958825000_aeytXClUAO4ed4BG',desc:'山东省春季高考专用，机构版本。',iconClass:'shandong',iconText:'鲁春'},
     {name:'志翼翱翔山东省春考志愿辅助系统（考生试用版）',url:'https://www.guangyapan.com/s/1907276352741863519_aeytXClUAO4ed4BG',desc:'山东省春季高考专用，考生版本。',iconClass:'shandong',iconText:'鲁春'}
