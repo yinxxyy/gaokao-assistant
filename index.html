@@ -1,4 +1,4 @@
-
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -2434,19 +2434,19 @@ function renderDownloadGrid() {
 
 // ==================== MODAL CLICK OUTSIDE ====================
 document.getElementById('report-modal').addEventListener('click', function(e) {
-    如果 (e.target === this) 关闭报告();if (e.target === this) closeReport();
-}););
+    if (e.target === this) closeReport();
+});
 
-// ==================== 初始化 ====================
-函数 init() { init() {
-    渲染问题();renderQuestions();
-    初始化主页();initMajorsPage();
-    渲染下载网格();renderDownloadGrid();
-    渲染热内容();renderHotContent();
+// ==================== INIT ====================
+function init() {
+    renderQuestions();
+    initMajorsPage();
+    renderDownloadGrid();
+    renderHotContent();
 }
 
-初始化();();
-</script>script>
+init();
+</script>
 
-body>
-</html>html>
+</body>
+</html>
