@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -398,6 +398,26 @@
         }
         .major-item .major-name { font-weight: 600; color: #3730a3; font-size: 0.95rem; }
         .major-item .major-match { font-size: 0.82rem; color: var(--success); margin-top: 4px; font-weight: 600; }
+        /* 选科建议 */
+        .subject-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 18px; }
+        .subject-tab { padding:7px 16px; border-radius:20px; border:2px solid var(--border); background:#f8fafc; color:#64748b; font-size:0.84rem; font-weight:600; cursor:pointer; transition:all .25s; }
+        .subject-tab.active { background:linear-gradient(135deg,#4f46e5,#6366f1); color:#fff; border-color:transparent; box-shadow:0 2px 8px rgba(79,70,229,.3); }
+        .subject-plan { background:linear-gradient(135deg,#f0fdf4,#ecfdf5); border:1px solid #a7f3d0; border-left:5px solid #059669; border-radius:12px; padding:18px 22px; margin-bottom:14px; }
+        .subject-plan.best { background:linear-gradient(135deg,#eef2ff,#e0e7ff); border-color:#a5b4fc; border-left-color:#4f46e5; }
+        .subject-plan-title { font-size:1.05rem; font-weight:800; color:#3730a3; margin-bottom:6px; }
+        .subject-combo { display:inline-flex; gap:5px; flex-wrap:wrap; margin:4px 0 8px; }
+        .subject-chip { display:inline-flex; align-items:center; justify-content:center; padding:4px 12px; border-radius:14px; background:#fff; border:1px solid #c7d2fe; color:#3730a3; font-size:0.85rem; font-weight:700; }
+        .subject-chip.first { background:#4f46e5; color:#fff; border-color:#4f46e5; }
+        .subject-cover { height:12px; background:#e2e8f0; border-radius:6px; overflow:hidden; margin:8px 0 6px; }
+        .subject-cover-fill { height:100%; background:linear-gradient(90deg,#059669,#10b981); border-radius:6px; transition:width .8s; }
+        .subject-plan.best .subject-cover-fill { background:linear-gradient(90deg,#4f46e5,#818cf8); }
+        .subject-note { font-size:0.82rem; color:#64748b; }
+        .subject-missed { margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; font-size:0.82rem; color:#64748b; }
+        .subject-missed b { color:#b45309; }
+        @media print {
+            .subject-tabs { display:none; }
+            .subject-plan { break-inside:avoid; page-break-inside:avoid; }
+        }
         .download-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
         .download-card {
             background: white;
@@ -550,10 +570,39 @@
             .nav-arrows { gap: 8px; }
         }
         @media print {
-            body { background: white; }
-            .header, .nav-links, .btn, .modal-close, .footer { display: none !important; }
-            .modal-overlay { position: static; display: block !important; }
-            .modal { max-width: 100%; box-shadow: none; padding: 20px; }
+            @page { size: A4; margin: 8mm 10mm; }
+            html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+            *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body > *:not(#report-modal) { display: none !important; }
+            #report-modal { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; backdrop-filter: none !important; }
+            #report-modal .modal { max-width: none !important; max-height: none !important; width: 100% !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; animation: none !important; }
+            .modal-close, .subject-tabs { display: none !important; }
+            #report-body { font-size: 10.5px !important; line-height: 1.35 !important; }
+            #report-body > div:first-child { margin-bottom: 4px !important; }
+            #report-body h1 { font-size: 17px !important; margin: 0 0 1px !important; }
+            #report-body h2 { font-size: 13px !important; margin: 0 0 1px !important; }
+            #report-body h3 { font-size: 12px !important; margin: 5px 0 3px !important; break-after: avoid; }
+            #report-body hr { margin: 4px 0 !important; }
+            #report-body p { margin: 2px 0 !important; }
+            #report-body ul { margin: 2px 0 2px 16px !important; padding: 0 !important; }
+            #report-body li { margin: 1px 0 !important; }
+            #report-body .score-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 2px 10px !important; }
+            #report-body .score-grid > div { margin: 0 !important; padding: 3px 8px !important; break-inside: avoid; }
+            #report-body .score-grid .type-bar { height: 8px !important; margin: 2px 0 !important; }
+            #report-body .score-grid .type-bar-fill { font-size: 9px !important; min-width: 24px !important; }
+            #report-body .score-grid small { font-size: 9.5px !important; }
+            #report-body div[style*="border-left:4px"] { padding: 5px 8px !important; margin-bottom: 4px !important; break-inside: avoid; font-size: 10px !important; }
+            #report-body div[style*="border-left:4px"] p { font-size: 9.5px !important; }
+            #report-body div[style*="grid-template-columns"] { grid-template-columns: repeat(5, 1fr) !important; gap: 4px !important; }
+            #report-body div[style*="grid-template-columns"] > div { padding: 4px 6px !important; }
+            #report-body div[style*="fefce8"] { padding: 6px !important; margin-top: 8px !important; }
+            .subject-plan { padding: 6px 10px !important; margin-bottom: 5px !important; break-inside: avoid; }
+            .subject-plan-title { font-size: 11px !important; margin-bottom: 2px !important; }
+            .subject-combo { margin: 2px 0 !important; }
+            .subject-chip { padding: 1px 7px !important; font-size: 9.5px !important; }
+            .subject-cover { height: 7px !important; margin: 3px 0 !important; }
+            .subject-note, .subject-missed { font-size: 9.5px !important; }
+            .subject-missed { margin-top: 4px !important; padding-top: 4px !important; }
         }
     </style>
 </head>
@@ -630,6 +679,7 @@
         <div id="result-detail" style="display:none;">
             <div class="card" id="scores-card"></div>
             <div class="card" id="recommend-card"></div>
+            <div class="card" id="subject-card" style="display:none;"></div>
             <div class="card" style="text-align:center;">
                 <button class="btn btn-primary btn-lg" onclick="openReport()">查看完整报告</button>
                 <button class="btn btn-outline btn-lg" style="margin-left:12px;" onclick="downloadReport()">下载报告 (PDF)</button>
@@ -1197,6 +1247,11 @@ var hotMajorsFuture = [
 // ==================== STATE ====================
 var answers = {};
 var currentScores = null;
+// 选科建议状态
+var subjectReqCache = null;       // 专业选科要求索引（按需加载后缓存）
+var subjectReqLoading = false;
+var subjectMode = '3+1+2';        // 当前选科模式：3+1+2 / 3+3
+var currentSubjectPlan = null;    // 当前计算结果，供完整报告复用
 // 分页状态：0=R, 1=I, 2=A, 3=S, 4=E, 5=C
 var typePages = ['R', 'I', 'A', 'S', 'E', 'C'];
 var currentStep = 0;
@@ -1526,6 +1581,7 @@ function renderResults() {
         '</div>';
 
     document.getElementById('result-detail').style.display = 'block';
+    renderSubjectAdvice(recommendedMajors);
 }
 
 // 显示推荐专业详情（从 majorsDB + 完整JSON数据中获取信息）
@@ -1628,10 +1684,185 @@ function getRecommendedMajors(top3) {
         }
         var matchPct = maxPossible > 0 ? Math.min(100, Math.round((match / maxPossible) * 100)) : 0;
         if (matchPct >= 40) {
-            results.push({name: major.name, category: major.category, match: matchPct});
+            results.push({name: major.name, category: major.category, match: matchPct, code: major.code || ''});
         }
     });
     return results.sort(function(a,b) { return b.match - a.match; });
+}
+
+// ==================== 选科建议 ====================
+// 按需加载选科要求索引（专业代码 -> {raw, options}），失败时静默降级
+function loadSubjectReq(callback) {
+    if (subjectReqCache) { callback(subjectReqCache); return; }
+    if (subjectReqLoading) {
+        setTimeout(function() { loadSubjectReq(callback); }, 200);
+        return;
+    }
+    subjectReqLoading = true;
+    fetch('subject_req.json')
+        .then(function(res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(function(data) { subjectReqCache = data; subjectReqLoading = false; callback(data); })
+        .catch(function(err) {
+            subjectReqLoading = false;
+            console.error('选科要求加载失败：' + err.message);
+            callback(null);
+        });
+}
+
+// 枚举所有合法选科组合
+function allSubjectCombos(mode) {
+    var combos = [];
+    var firsts = ['物理', '历史'];
+    var others = ['化学', '生物', '政治', '地理'];
+    if (mode === '3+1+2') {
+        firsts.forEach(function(f) {
+            for (var i = 0; i < others.length; i++) {
+                for (var j = i + 1; j < others.length; j++) {
+                    combos.push({first: f, rest: [others[i], others[j]], set: [f, others[i], others[j]]});
+                }
+            }
+        });
+    } else {
+        var pool = ['物理', '化学', '生物', '历史', '政治', '地理'];
+        for (var a = 0; a < pool.length; a++) {
+            for (var b = a + 1; b < pool.length; b++) {
+                for (var c = b + 1; c < pool.length; c++) {
+                    combos.push({first: '', rest: [pool[a], pool[b], pool[c]], set: [pool[a], pool[b], pool[c]]});
+                }
+            }
+        }
+    }
+    return combos;
+}
+
+// 专业的任一可选方案被组合完全包含，即视为可报
+function subjectSatisfied(options, comboSet) {
+    if (!options || !options.length) return false;
+    for (var i = 0; i < options.length; i++) {
+        var ok = true;
+        for (var j = 0; j < options[i].length; j++) {
+            if (comboSet.indexOf(options[i][j]) < 0) { ok = false; break; }
+        }
+        if (ok) return true;
+    }
+    return false;
+}
+
+// 按兴趣专业匹配度加权，计算各组合覆盖率
+function calcSubjectPlan(recommended, mode, reqMap) {
+    var pool = [];
+    recommended.forEach(function(m) {
+        var req = reqMap[m.code];
+        if (req && req.options && req.options.length) {
+            pool.push({name: m.name, code: m.code, match: m.match, options: req.options});
+        }
+    });
+    var totalW = 0;
+    pool.forEach(function(m) { totalW += m.match; });
+    var scored = allSubjectCombos(mode).map(function(c) {
+        var covered = 0, w = 0;
+        pool.forEach(function(m) {
+            if (subjectSatisfied(m.options, c.set)) { covered++; w += m.match; }
+        });
+        return {first: c.first, rest: c.rest, set: c.set, covered: covered, weight: w,
+                coverage: totalW > 0 ? w / totalW : 0};
+    });
+    scored.sort(function(a, b) {
+        if (Math.abs(b.coverage - a.coverage) > 1e-9) return b.coverage - a.coverage;
+        if (b.covered !== a.covered) return b.covered - a.covered;
+        var ap = (a.set.indexOf('物理') >= 0 ? 1 : 0) + (a.set.indexOf('化学') >= 0 ? 1 : 0);
+        var bp = (b.set.indexOf('物理') >= 0 ? 1 : 0) + (b.set.indexOf('化学') >= 0 ? 1 : 0);
+        return bp - ap;
+    });
+    var best = scored[0] || null;
+    var missed = [];
+    if (best) {
+        pool.forEach(function(m) {
+            if (!subjectSatisfied(m.options, best.set)) {
+                var minMiss = 99, need = [];
+                m.options.forEach(function(opt) {
+                    var lack = opt.filter(function(s) { return best.set.indexOf(s) < 0; });
+                    if (lack.length > 0 && lack.length < minMiss) { minMiss = lack.length; need = lack; }
+                });
+                missed.push({name: m.name, need: need.join('+')});
+            }
+        });
+    }
+    var firstCompare = null;
+    if (mode === '3+1+2') {
+        var p = null, h = null;
+        scored.forEach(function(s) {
+            if (s.first === '物理' && !p) p = s;
+            if (s.first === '历史' && !h) h = s;
+        });
+        firstCompare = {physics: p, history: h};
+    }
+    return {mode: mode, poolSize: pool.length, best: best, alternatives: scored.slice(1, 4),
+            missed: missed, firstCompare: firstCompare};
+}
+
+function comboLabel(plan) {
+    var parts = [];
+    if (plan.first) parts.push('<span class="subject-chip first">首选 ' + plan.first + '</span>');
+    plan.rest.forEach(function(s) { parts.push('<span class="subject-chip">' + s + '</span>'); });
+    return parts.join('');
+}
+
+function buildSubjectPlanHTML(plan) {
+    if (!plan || !plan.best) return '<p class="subject-note">暂无足够数据生成选科建议。</p>';
+    var pct = Math.round(plan.best.coverage * 100);
+    var html = '';
+    if (plan.mode === '3+1+2' && plan.firstCompare && plan.firstCompare.physics && plan.firstCompare.history) {
+        var pp = Math.round(plan.firstCompare.physics.coverage * 100);
+        var hp = Math.round(plan.firstCompare.history.coverage * 100);
+        html += '<p class="subject-note" style="margin-bottom:14px;">首选科目对比：选<strong>物理</strong>最高覆盖 <strong>' + pp +
+            '%</strong> 的兴趣专业，选<strong>历史</strong>最高 <strong>' + hp + '%</strong>' +
+            (pp === hp ? '，两者相当。' : '，建议优先考虑' + (pp > hp ? '物理。' : '历史。')) + '</p>';
+    }
+    html += '<div class="subject-plan best"><div class="subject-plan-title">① 最优组合 · 可覆盖 ' + pct + '% 的兴趣专业</div>' +
+        '<div class="subject-combo">' + comboLabel(plan.best) + '</div>' +
+        '<div class="subject-cover"><div class="subject-cover-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="subject-note">基于 ' + plan.poolSize + ' 个有选科数据的推荐专业，可报 ' + plan.best.covered + ' 个。</div>';
+    if (plan.missed.length) {
+        html += '<div class="subject-missed"><b>选择该组合后可能错失的兴趣专业（前6）：</b><br>' +
+            plan.missed.slice(0, 6).map(function(m) {
+                return m.name + (m.need ? '（需补 ' + m.need + '）' : '');
+            }).join('、') + '</div>';
+    }
+    html += '</div>';
+    plan.alternatives.forEach(function(a, i) {
+        var ap = Math.round(a.coverage * 100);
+        html += '<div class="subject-plan"><div class="subject-plan-title">' + ['②','③','④'][i] +
+            ' 备选 · 可覆盖 ' + ap + '%</div>' +
+            '<div class="subject-combo">' + comboLabel(a) + '</div>' +
+            '<div class="subject-cover"><div class="subject-cover-fill" style="width:' + ap + '%"></div></div>' +
+            '<div class="subject-note">可报 ' + a.covered + ' 个兴趣专业。</div></div>';
+    });
+    html += '<p class="subject-note" style="margin-top:12px;line-height:1.8;">说明：选科要求按 <strong>' + plan.mode +
+        '</strong> 模式推算，仅覆盖本科专业中已公布选科要求的部分（约 77%）；不同院校、不同省份要求可能不同，最终以<strong>本省当年公布的选考科目要求</strong>为准。兴趣只是选科的一个维度，还需结合学科成绩与职业规划。</p>';
+    return html;
+}
+
+function renderSubjectAdvice(recommended) {
+    var card = document.getElementById('subject-card');
+    if (!currentScores || !recommended || !recommended.length) return;
+    loadSubjectReq(function(reqMap) {
+        if (!reqMap) { card.style.display = 'none'; return; }
+        currentSubjectPlan = calcSubjectPlan(recommended, subjectMode, reqMap);
+        card.innerHTML = '<h2>选科建议（基于你的兴趣专业）</h2>' +
+            '<div class="subject-tabs">' +
+                '<button class="subject-tab' + (subjectMode === '3+1+2' ? ' active' : '') + '" onclick="switchSubjectMode(\'3+1+2\')">3+1+2 模式</button>' +
+                '<button class="subject-tab' + (subjectMode === '3+3' ? ' active' : '') + '" onclick="switchSubjectMode(\'3+3\')">3+3 模式</button>' +
+            '</div>' + buildSubjectPlanHTML(currentSubjectPlan);
+        card.style.display = 'block';
+    });
+}
+
+function switchSubjectMode(mode) {
+    if (mode === subjectMode || !currentScores) return;
+    subjectMode = mode;
+    var sorted = Object.entries(currentScores).sort(function(a, b) { return b[1] - a[1]; });
+    renderSubjectAdvice(getRecommendedMajors(sorted.slice(0, 3)));
 }
 
 // ==================== REPORT ====================
@@ -1642,9 +1873,12 @@ function openReport() {
     var top3 = sorted.slice(0, 3);
     var hollandCode = top3.map(function(s) { return s[0]; }).join('');
     var recommendedMajors = getRecommendedMajors(top3);
+    if (!currentSubjectPlan && subjectReqCache) {
+        currentSubjectPlan = calcSubjectPlan(recommendedMajors, subjectMode, subjectReqCache);
+    }
     var now = new Date().toLocaleDateString('zh-CN', {year:'numeric',month:'long',day:'numeric'});
 
-    var scoresHTML = '';
+    var scoresHTML = '<div class="score-grid">';
     Object.keys(typeInfo).forEach(function(key) {
         var info = typeInfo[key];
         var pct = Math.round((scores[key] / 120) * 100);
@@ -1657,6 +1891,7 @@ function openReport() {
                 '</div>' +
             '</div>';
     });
+    scoresHTML += '</div>';
 
     var typeInterpretHTML = '';
     top3.forEach(function(arr, i) {
@@ -1699,6 +1934,9 @@ function openReport() {
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">' +
             majorsHTML +
         '</div>' +
+        '<hr style="border:1px solid #e2e8f0;margin:20px 0;">' +
+        '<h3 style="color:#1e40af;">选科建议</h3>' +
+        (currentSubjectPlan ? buildSubjectPlanHTML(currentSubjectPlan) : '<p style="color:#64748b;">选科数据尚未加载完成，请返回测试结果页稍候重试。</p>') +
         '<hr style="border:1px solid #e2e8f0;margin:20px 0;">' +
         '<h3 style="color:#1e40af;">发展建议</h3>' +
         '<ul style="color:#475569;line-height:1.8;">' +
