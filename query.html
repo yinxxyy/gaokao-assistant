@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选科查询 - 高一选科</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html"><span class="logo-mark">晓</span><span class="logo-text">志翼翱翔</span><span class="logo-sub">助力高考，圆梦六月</span></a>
+    <div class="divider-y"></div><div class="prov-chip"><span>◆</span><span id="provChip">河南</span></div>
+    <div class="header-right"><span class="avatar">学</span><span class="user-name">高一学生</span><span class="grade-tag" id="gradeTag">2027届</span></div>
+  </div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="selection.html" class="active">新高考选科</a><a href="career_test.html">高考专业测评</a><a href="majors.html">专业介绍</a><a href="hotmajors.html">热门专业</a><a href="download.html">系统下载</a>
+  </nav>
+</div>
+
+<div class="center-page">
+  <div class="center-wrap">
+    <div class="center-card">
+      <div class="tabs">
+        <div class="tab active" data-tab="school">按院校查询选科</div>
+        <div class="tab" data-tab="major">按专业查询选科</div>
+      </div>
+      <div class="query-search">
+        <input type="text" id="qInput" placeholder="输入院校或专业关键词，如：清华大学 / 临床医学">
+        <button class="btn-submit" id="qBtn" style="padding:8px 28px">查询</button>
+      </div>
+      <div class="query-hint" id="qHint">共 <span id="qTotal">0</span> 条结果</div>
+      <table class="intended-table" id="qTable">
+        <thead><tr><th>院校信息</th><th>专业信息</th><th>首选科目要求</th><th>再选科目要求</th></tr></thead>
+        <tbody id="qBody"></tbody>
+      </table>
+      <div class="empty-row" id="qEmpty" style="display:none">未找到匹配结果</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">本网站不保存任何用户数据，请及时导出测试报告。 &nbsp;|&nbsp; <a href="selection.html">返回流程首页</a></div>
+
+<script src="js/data.js?v=9"></script>
+<script src="js/questions.js?v=9"></script>
+<script src="js/engine.js?v=9"></script>
+<script src="js/query.js?v=9"></script>
+</body>
+</html>

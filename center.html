@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多元测评中心 - 高一选科</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html"><span class="logo-mark">晓</span><span class="logo-text">志翼翱翔</span><span class="logo-sub">助力高考，圆梦六月</span></a>
+    <div class="divider-y"></div><div class="prov-chip"><span>◆</span><span id="provChip">河南</span></div>
+    <div class="header-right"><span class="avatar">学</span><span class="user-name">高一学生</span><span class="grade-tag" id="gradeTag">2027届</span></div>
+  </div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="selection.html" class="active">新高考选科</a><a href="career_test.html">高考专业测评</a><a href="majors.html">专业介绍</a><a href="hotmajors.html">热门专业</a><a href="download.html">系统下载</a>
+  </nav>
+</div>
+
+<div class="center-page">
+  <div class="center-wrap">
+    <div class="steps" id="steps"></div>
+
+    <div class="center-card">
+      <div class="section-head"><span class="section-title">职业方向测评<span class="badge-must">必做</span></span></div>
+      <div class="form-desc" style="margin-top:-10px">通过职业兴趣、职业方向剖析特征，提供职业建议</div>
+      <div class="test-grid">
+        <div class="test-item theme-blue" data-card="holland">
+          <div class="ti-name">霍兰德职业兴趣测评</div>
+          <div class="ti-desc">采用目标倒推的策略逻辑，从职业兴趣入手，结合高校开设的各类专业，综合推出属于你的选科建议</div>
+          <div class="ti-foot"><span class="ti-state" data-state="holland">未测评</span><a class="btn-go" href="test.html?type=holland&fresh=1">去测评</a></div>
+          <div class="ti-result" data-result="holland"></div>
+        </div>
+        <div class="test-item theme-red" data-card="mbti">
+          <div class="ti-name">MBTI职业性格测评</div>
+          <div class="ti-desc">测评将对你的个性特征，决策方式和生活学习方式进行综合分析，深度剖析你的学习特征，帮助你清晰自身的学习风格</div>
+          <div class="ti-foot"><span class="ti-state" data-state="mbti">未测评</span><a class="btn-go" href="test.html?type=mbti&fresh=1">去测评</a></div>
+          <div class="ti-result" data-result="mbti"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-card">
+      <div class="section-head"><span class="section-title">学习兴趣测评<span class="badge-must">必做</span></span></div>
+      <div class="form-desc" style="margin-top:-10px">通过测评推出学习兴趣，提供选科参考</div>
+      <div class="test-grid">
+        <div class="test-item theme-yellow" data-card="interest">
+          <div class="ti-name">学科兴趣测评</div>
+          <div class="ti-desc">针对高中学科知识分类，结合学科知识日常应用设计的一套学科兴趣测评，帮助学生厘清自身学科优势，提供选科参考</div>
+          <div class="ti-foot"><span class="ti-state" data-state="interest">未测评</span><a class="btn-go" href="test.html?type=interest&fresh=1">去测评</a></div>
+          <div class="ti-result" data-result="interest"></div>
+        </div>
+        <div class="test-item theme-green" data-card="multi">
+          <div class="ti-name">多元智能测评</div>
+          <div class="ti-desc">本测评为学生提供了一种测量智力习性的可能，MIDAS测试报告仔细地描述了一个人的技能、能力和智力潜能</div>
+          <div class="ti-foot"><span class="ti-state" data-state="multi">未测评</span><a class="btn-go" href="test.html?type=multi&fresh=1">去测评</a></div>
+          <div class="ti-result" data-result="multi"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-card">
+      <div class="section-head"><span class="section-title">测评进度</span></div>
+      <div class="progress-summary">
+        <div class="ps-num"><span id="doneNum">0</span>/4</div>
+        <div class="ps-text">已完成测评数量。完成全部四项测评后，进入个人意向设置。</div>
+        <div class="ps-actions">
+          <a class="btn-outline" href="base.html">上一步</a>
+          <a class="btn-go" href="intent.html" id="nextBtn">下一步：个人意向设置</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">本网站不保存任何用户数据，请及时导出测试报告。 &nbsp;|&nbsp; <a href="selection.html">返回流程首页</a></div>
+
+<script src="js/questions.js?v=9"></script>
+<script src="js/engine.js?v=9"></script>
+<script>
+(function () {
+  var E = window.Engine;
+  E.syncDone();
+  var base = E.getBase() || {};
+  document.getElementById('provChip').textContent = base.province || '河南';
+  document.getElementById('gradeTag').textContent = (base.year || '2027') + '届';
+  var p = E.progress();
+  document.getElementById('steps').innerHTML =
+    step(1, '基础信息设置', true, false) + line() +
+    step(2, '多元测评中心', p.tests === 4, true) + line() +
+    step(3, '个人意向设置', p.intent, false) + line() +
+    step(4, '选科分析报告', false, p.all);
+  ['holland', 'mbti', 'interest', 'multi'].forEach(function (k) {
+    var el = document.querySelector('[data-state="' + k + '"]');
+    var card = document.querySelector('[data-card="' + k + '"]');
+    var foot = card.querySelector('.ti-foot');
+    var result = card.querySelector('.ti-result');
+    if (E.isDone(k)) {
+      foot.style.display = 'none';
+      var s = E.score(k);
+      var icons = '';
+      if (k === 'holland') {
+        var top = (s.hollandTop || []).length ? s.hollandTop :
+          Object.keys(s.norm).sort(function(a,b){ return s.norm[b]-s.norm[a]; }).slice(0,3);
+        icons = top.slice(0,3).map(function(t){
+          return '<div class="hex hex-holland">' + t + '</div>';
+        }).join('');
+      } else if (k === 'mbti') {
+        icons = (s.mbti||'').split('').map(function(t){
+          return '<div class="hex hex-mbti">' + t + '</div>';
+        }).join('');
+      } else if (k === 'multi') {
+        var dims = E.BANK.multi.dims.slice().sort(function(a,b){
+          return (s.norm[b.k]||0)-(s.norm[a.k]||0);
+        }).slice(0,2);
+        icons = dims.map(function(d){
+          return '<div class="bar-mini"><span>' + d.n + '</span><i style="width:' +
+            (s.norm[d.k]||0) + '%"></i></div>';
+        }).join('');
+      } else if (k === 'interest') {
+        var subj = E.SUBJECT_KEYS.slice().sort(function(a,b){
+          return (s.norm[b]||0)-(s.norm[a]||0);
+        }).slice(0,6);
+        icons = subj.map(function(sk){
+          return '<div class="bar-mini"><span>' + E.SUBJECT_NAME[sk] + '</span><i style="width:' +
+            (s.norm[sk]||0) + '%"></i></div>';
+        }).join('');
+      }
+      result.innerHTML = '<div class="hex-row">' + icons + '</div>' +
+        '<div class="result-links"><a href="test.html?type=' + k + '&reset=1">↻ 重测</a>' +
+        '<a href="asReport.html?type=' + k + '">查看完整测评报告 ›</a></div>';
+    } else {
+      result.innerHTML = '';
+      foot.style.display = '';
+    }
+  });
+  document.getElementById('doneNum').textContent = p.tests;
+  function step(n, t, done, active) {
+    return '<div class="step ' + (done ? 'done' : '') + (active ? ' active' : '') + '"><span class="num">' +
+      (done ? '✓' : n) + '</span><span>' + t + '</span><span class="state">' +
+      (done ? '已完成' : (n === 4 ? '未生成' : '未完成')) + '</span></div>';
+  }
+  function line() { return '<div class="step-line"></div>'; }
+})();
+</script>
+</body>
+</html>

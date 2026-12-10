@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>选科分析报告 - 高一选科</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html"><span class="logo-mark">晓</span><span class="logo-text">志翼翱翔</span><span class="logo-sub">助力高考，圆梦六月</span></a>
+    <div class="divider-y"></div><div class="prov-chip"><span>◆</span><span id="provChip">河南</span></div>
+    <div class="header-right"><span class="avatar">学</span><span class="user-name" id="userName">高一学生</span><span class="grade-tag-hd" id="gradeTag">2027届</span></div>
+  </div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="selection.html" class="active">新高考选科</a><a href="career_test.html">高考专业测评</a><a href="majors.html">专业介绍</a><a href="hotmajors.html">热门专业</a><a href="download.html">系统下载</a>
+  </nav>
+</div>
+
+<div class="report-page">
+  <div class="report-nav">
+    <div class="breadcrumb"><span>多元测评中心</span><span class="sep">›</span><span>选科择业</span><span class="sep">›</span><span class="cur">选科分析报告</span></div>
+    <a class="nav-back" href="intent.html"><span class="icon-home"></span><span>返回测评中心</span></a>
+  </div>
+
+  <div class="center-wrap" style="padding-top:8px"><div class="steps" id="steps"></div></div>
+
+  <div class="empty-tip" id="emptyTip" style="display:none">
+    <div class="empty-box"><div class="empty-icon">?</div><div class="empty-title">尚未完成流程</div>
+      <div class="empty-desc">请先完成基础信息、四项测评与个人意向设置，再生成选科分析报告。</div>
+      <a class="btn-go" href="selection.html">前往流程首页</a></div>
+  </div>
+
+  <div class="analyze-card" id="reportBody">
+    <div class="card-header">
+      <div class="tab-steps">
+        <div class="tab-item complete"><span class="tab-item-name">基础信息设置</span><span class="status-tag status-tag-complete">已完成</span></div>
+        <div class="tab-item complete"><span class="tab-item-name">多元测评中心</span><span class="status-tag status-tag-complete">已完成</span></div>
+        <div class="tab-item complete"><span class="tab-item-name">个人意向设置</span><span class="status-tag status-tag-complete">已完成</span></div>
+        <div class="tab-item active"><span class="tab-item-name">选科分析报告</span><span class="status-tag">已生成</span></div>
+      </div>
+      <div class="export-report" id="exportBtn">⇩<span class="text g-m-l-6">导出报告</span></div>
+    </div>
+    <div class="card-body xgk-report">
+      <div class="notice-bar no-print">本网站不保存任何用户数据，请及时导出测试报告。</div>
+      <div class="no-print" style="text-align:right;font-size:11px;color:#c0c4cc;margin-bottom:6px">报告版本 v10</div>
+
+
+      <!-- 基础信息 -->
+      <div class="g-relative">
+        <div class="report-title">基础信息</div>
+        <div class="g-m-t-20">
+          <div class="report-text g-m-b-12">您所在的学校开设了以下选科组合：</div>
+          <div class="g-flex g-flex-wrap g-col-top" id="comboTags"></div>
+        </div>
+        <div class="g-m-t-14">
+          <div class="report-text g-m-b-16">您各科模考/模拟成绩如下：</div>
+          <div class="g-flex g-flex-wrap g-col-top" id="gradeTags"></div>
+        </div>
+      </div>
+
+      <div class="gxs-divider"></div>
+
+      <!-- 测评分析 -->
+      <div class="g-relative">
+        <div class="report-title g-m-b-24">测评分析</div>
+        <div class="g-flex g-row-between g-m-b-24 g-col-stretch eval-row">
+          <div class="eval-card bg-light-yellow">
+            <div class="eval-head"><span class="card-title text-color-1">学习兴趣测评</span>
+              <div class="legend-box"><span class="legend"><i class="square bg1"></i>学习能力</span><span class="legend"><i class="square bg2"></i>学习兴趣</span></div>
+            </div>
+            <div class="echart-body" id="interestChart"></div>
+          </div>
+          <div class="eval-card bg-light-green">
+            <div class="eval-head"><span class="card-title text-color-2">多元智能类型测评</span></div>
+            <div class="mutil-bar" id="multiBarsMini"></div>
+          </div>
+        </div>
+        <div class="analysis-text" id="analysisText"></div>
+      </div>
+
+      <div class="gxs-divider"></div>
+
+      <!-- 测评结论 -->
+      <div class="report-title g-m-b-24">测评结论</div>
+      <div class="g-flex g-row-between g-col-stretch eval-row">
+        <div class="eval-card bg-light-blue">
+          <div class="eval-head"><span class="card-title text-color-3">霍兰德职业兴趣测评</span><div class="type-icons" id="hollandIcons"></div></div>
+          <div class="type-desc" id="hollandDesc"></div>
+        </div>
+        <div class="eval-card bg-light-red">
+          <div class="eval-head"><span class="card-title text-color-4">MBTI职业性格测评</span><div class="type-icons" id="mbtiIcons"></div></div>
+          <div class="type-desc" id="mbtiDesc"></div>
+        </div>
+      </div>
+      <div class="g-m-t-10" id="jobTopWrap">
+        <div class="report-text">霍兰德推荐职业TOP5：</div>
+        <div class="ot-major-list" id="hollandTopJobs"></div>
+        <div class="report-text g-m-t-10">MBTI推荐职业TOP5：</div>
+        <div class="ot-major-list" id="mbtiTopJobs"></div>
+      </div>
+
+      <div class="gxs-divider"></div>
+
+      <!-- 个性化专业推荐 -->
+      <div class="report-title g-m-b-16">个性化专业推荐</div>
+      <div class="report-text g-m-b-12" id="recoSummary"></div>
+      <div id="recoMajors"></div>
+
+      <div class="gxs-divider"></div>
+
+      <!-- 意向分析 -->
+
+      <div class="report-title g-m-b-24">意向分析</div>
+      <div class="report-text g-m-b-12">意向职业与多元测评结果对比：</div>
+      <div id="careerCompare"></div>
+      <div class="report-text g-m-b-12 g-m-t-20">意向院校专业所对应的选科组合如下：</div>
+      <div id="majorComboWrap"></div>
+
+      <div class="gxs-divider"></div>
+
+      <!-- 综合表格 -->
+      <div class="report-title g-m-b-12">综合表格</div>
+      <div class="report-text g-m-b-16">根据学校开设的选科组合及学生的预估成绩进行计算，匹配最近一年的高考数据得出对应的覆盖率，再对比个人意向以此找出最适合的选科组合</div>
+      <div id="summaryTable"></div>
+      <div class="report-text g-m-t-10 g-font-12">以上位次、本科线、特控线等数据均取自2026年数据</div>
+
+      <div class="gxs-divider"></div>
+
+      <!-- 推荐选科 -->
+      <div class="report-title g-m-b-16">推荐选科</div>
+    <div id="recCards"></div>
+    <div class="rec-conclusion" id="recConclusion"></div>
+
+      <div class="report-qr-block">
+        <div class="rq-title">如需购买卡密及全国各地高考数据</div>
+        <img class="rq-img" id="reportQr" alt="闲鱼小店二维码">
+        <div class="rq-hint">请用闲鱼APP扫描二维码进入我的小店</div>
+        <div class="rq-fallback">如二维码失效，请在闲鱼搜索“全国高考志愿填报专家”</div>
+      </div>
+      <div class="report-footnote">本报告由志翼翱翔自动生成 | 仅供参考，具体志愿填报请以官方信息为准</div>
+
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">本网站不保存任何用户数据，请及时导出测试报告。 &nbsp;|&nbsp; <a href="selection.html">返回流程首页</a></div>
+
+<script src="js/data.js?v=9"></script>
+<script src="js/questions.js?v=9"></script>
+<script src="data/majors_data.js"></script>
+<script src="data/major_types.js"></script>
+<script src="data/subject_req_data.js"></script>
+<script src="data/careers_data.js"></script>
+<script src="data/qrcode_data.js"></script>
+<script src="js/recommend.js"></script>
+<script src="js/engine.js?v=9"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="js/report.js?v=11"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人意向设置 - 高一选科</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html"><span class="logo-mark">晓</span><span class="logo-text">志翼翱翔</span><span class="logo-sub">助力高考，圆梦六月</span></a>
+    <div class="divider-y"></div><div class="prov-chip"><span>◆</span><span id="provChip">河南</span></div>
+    <div class="header-right"><span class="avatar">学</span><span class="user-name">高一学生</span><span class="grade-tag" id="gradeTag">2027届</span></div>
+  </div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="selection.html" class="active">新高考选科</a><a href="career_test.html">高考专业测评</a><a href="majors.html">专业介绍</a><a href="hotmajors.html">热门专业</a><a href="download.html">系统下载</a>
+  </nav>
+</div>
+
+<div class="center-page">
+  <div class="center-wrap">
+    <div class="steps" id="steps"></div>
+
+    <!-- 个人职业倾向 -->
+    <div class="center-card intent-card">
+      <div class="section-head">
+        <span class="section-title">个人职业倾向<span class="badge-must">必选3个</span></span>
+        <button class="btn-add" id="openCareer">去添加</button>
+      </div>
+      <div class="form-desc" id="careerDesc">添加您职业倾向(0/3)</div>
+      <div class="career-cards" id="careerCards"></div>
+      <div class="empty-illustration" id="careerEmpty">
+        <div class="empty-bag">
+          <svg viewBox="0 0 120 110" width="96" height="88"><path d="M28 45 L92 45 L84 95 Q82 102 74 102 L46 102 Q38 102 36 95 Z" fill="#eef1fb" stroke="#c8d2ef" stroke-width="2"/><path d="M45 45 Q45 22 60 22 Q75 22 75 45" fill="none" stroke="#c8d2ef" stroke-width="3"/><rect x="28" y="40" width="64" height="12" rx="6" fill="#dce4f9"/><path d="M52 70 L68 70 M60 62 L60 78" stroke="#c8d2ef" stroke-width="2"/></svg>
+        </div>
+        <div class="empty-text">还未添加意向职业</div>
+      </div>
+    </div>
+
+    <!-- 个人意向大学专业 -->
+    <div class="center-card intent-card">
+      <div class="section-head">
+        <span class="section-title">个人意向大学、专业<span class="badge-must">必选5个</span></span>
+        <button class="btn-add" id="openMajor">去添加</button>
+      </div>
+      <div class="form-desc" id="majorDesc">添加您意向的院校及其专业(0/5)</div>
+      <div class="intended-table-wrap" id="majorTableWrap" style="display:none">
+        <table class="intended-table">
+          <thead><tr><th>院校信息</th><th>专业信息</th><th>选科要求</th><th>操作</th></tr></thead>
+          <tbody id="intendedBody"></tbody>
+        </table>
+      </div>
+      <div class="empty-illustration" id="majorEmpty">
+        <div class="empty-bag">
+          <svg viewBox="0 0 120 110" width="96" height="88"><path d="M28 45 L92 45 L84 95 Q82 102 74 102 L46 102 Q38 102 36 95 Z" fill="#eef1fb" stroke="#c8d2ef" stroke-width="2"/><path d="M45 45 Q45 22 60 22 Q75 22 75 45" fill="none" stroke="#c8d2ef" stroke-width="3"/><rect x="28" y="40" width="64" height="12" rx="6" fill="#dce4f9"/></svg>
+        </div>
+        <div class="empty-text">还未添加意向大学、专业</div>
+      </div>
+    </div>
+
+    <div class="center-card" style="text-align:right">
+      <div class="ps-text" id="statusText" style="text-align:left;margin-bottom:12px"></div>
+      <a class="btn-go" href="report.html" id="intentNextBtn" style="display:none">下一步（生成选科分析报告）</a>
+    </div>
+  </div>
+</div>
+
+<!-- 职业倾向添加弹窗 -->
+<div class="modal-mask" id="careerModal" style="display:none">
+  <div class="modal-box career-modal">
+    <div class="modal-head"><span>职业倾向添加</span><span class="modal-close" data-close="careerModal">×</span></div>
+    <div class="career-cols">
+      <div class="cc-group" id="ccGroup"></div>
+      <div class="cc-sub" id="ccSub"></div>
+      <div class="cc-selected">
+        <div class="cc-chip" id="ccChip"><span class="muted">未添加</span></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="mf-count" id="careerModalCount">已添加（0/3）个职业倾向</span>
+      <div><button class="btn-confirm" id="careerConfirm">确认选择</button><button class="btn-back" data-close="careerModal">返回</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 意向院校专业添加弹窗 -->
+<div class="modal-mask" id="majorModal" style="display:none">
+  <div class="modal-box major-modal">
+    <div class="modal-head"><span>意向院校、专业添加</span><span class="modal-close" data-close="majorModal">×</span></div>
+    <div class="major-search-row">
+      <div class="ms-input"><span class="ms-tab" id="msTab">院校</span><span class="ms-sep">|</span><input type="text" id="majorSearch" placeholder="输入您意向的大学名称"><span class="ms-icon">🔍</span></div>
+    </div>
+    <div class="major-modal-body" id="majorModalBody">
+      <div class="empty-illustration modal-empty">
+        <div class="empty-bag"><svg viewBox="0 0 120 110" width="80" height="72"><path d="M28 45 L92 45 L84 95 Q82 102 74 102 L46 102 Q38 102 36 95 Z" fill="#eef1fb" stroke="#c8d2ef" stroke-width="2"/><path d="M45 45 Q45 22 60 22 Q75 22 75 45" fill="none" stroke="#c8d2ef" stroke-width="3"/></svg></div>
+        <div class="empty-text">请在上方搜索框输入意向大学进行搜索</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <span class="mf-count" id="majorModalCount">已添加（0/5）个大学专业意向</span>
+      <div><button class="btn-confirm" id="majorConfirm">确认选择</button><button class="btn-back" data-close="majorModal">返回</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">本网站不保存任何用户数据，请及时导出测试报告。 &nbsp;|&nbsp; <a href="selection.html">返回流程首页</a></div>
+
+<script src="js/data.js?v=9"></script>
+<script src="js/questions.js?v=9"></script>
+<script src="js/engine.js?v=9"></script>
+<script src="js/intent.js?v=9"></script>
+</body>
+</html>

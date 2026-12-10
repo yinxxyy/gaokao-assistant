@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>热门专业 - 志翼翱翔</title>
+  <link rel="stylesheet" href="css/style.css?v=10">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html"><span class="logo-mark">晓</span><span class="logo-text">志翼翱翔</span><span class="logo-sub">助力高考，圆梦六月</span></a>
+    <div class="divider-y"></div><div class="prov-chip"><span>◆</span><span id="provChip">河南</span></div>
+    <div class="header-right"><span class="avatar">学</span><span class="user-name">高一学生</span><span class="grade-tag" id="gradeTag">2027届</span></div>
+  </div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="selection.html">新高考选科</a><a href="career_test.html">高考专业测评</a><a href="majors.html">专业介绍</a><a href="hotmajors.html" class="active">热门专业</a><a href="download.html">系统下载</a>
+  </nav>
+</div>
+
+<div class="center-page">
+  <div class="center-wrap">
+    <div class="center-card">
+      <h2 class="mj-h2">热门专业介绍</h2>
+      <p class="mj-lead">结合近三年高考录取趋势和就业市场需求，以下专业持续火爆，发展前景广阔。</p>
+      <div class="mj-tabs" id="hotTabs">
+        <button class="ht-tab active" data-tab="recent">近三年热门</button>
+        <button class="ht-tab" data-tab="future">未来潜力</button>
+        <button class="ht-tab" data-tab="analysis">趋势分析</button>
+      </div>
+      <div id="hotContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">本网站不保存任何用户数据，请及时导出测试报告。 &nbsp;|&nbsp; <a href="selection.html">返回流程首页</a></div>
+
+<script src="data/hot_majors_data.js"></script>
+<script src="js/hotmajors.js"></script>
+</body>
+</html>
