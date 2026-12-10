@@ -52,6 +52,29 @@ page_css = '''
 .rec-majors th { background:#fafafa; color:#909399; }
 .export-btn { display:inline-block; font-size:14px; color:#fff; background:linear-gradient(135deg,#c79a4b,#a9772f); border-radius:20px; padding:9px 28px; cursor:pointer; margin-top:18px; }
 @media print { .header,.nav,.footer,.no-print,.export-btn { display:none !important; } }
+@media (max-width:768px){
+  html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  .header-content{height:auto;min-height:58px;padding:10px 14px}
+  .logo-text{font-size:20px}
+  .logo-sub{display:none}
+  .nav{height:auto;min-height:42px;padding:0 12px;gap:20px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto;font-size:14px;height:42px;line-height:42px}
+  .as-test-page{width:calc(100% - 24px)!important;max-width:100%!important;padding:16px 14px 24px!important}
+  .q-card{padding:16px!important}
+  .q-text{font-size:16px!important;line-height:26px!important}
+  .q-opts{flex-direction:column!important}
+  .q-opt{width:100%!important;text-align:center;min-height:46px}
+  .hcode{font-size:24px!important;letter-spacing:3px!important}
+  .dim-row{gap:6px!important}.dim-k{width:86px!important;font-size:12px!important}
+  .report-card{padding:16px 14px!important}
+  .report-t{font-size:16px!important}
+  .ot-major-list{gap:6px!important}.ot-major{font-size:12px!important;padding:5px 10px!important}
+  .rec-majors{overflow-x:auto!important}
+  .rec-majors table{min-width:560px!important}
+  .export-btn{width:100%!important;text-align:center}
+}
+@media (max-width:420px){.logo-text{font-size:18px}.nav a{font-size:13px}.q-opt{padding:9px 12px!important}}
 '''
 
 html_tpl = '''<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高考专业选择测评 - 志翼翱翔</title><style>
