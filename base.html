@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基础信息设置 - 高一选科</title>
+  <link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <a class="logo" href="index.html"><span class="logo-mark">晓</span><span class="logo-text">志翼翱翔</span><span class="logo-sub">助力高考，圆梦六月</span></a>
+    <div class="divider-y"></div><div class="prov-chip"><span>◆</span><span>河南</span></div>
+    <div class="header-right"><span class="avatar">学</span><span class="user-name">高一学生</span><span class="grade-tag">2027届</span></div>
+  </div>
+  <nav class="nav">
+    <a href="index.html">首页</a><a href="selection.html" class="active">新高考选科</a><a href="career_test.html">高考专业测评</a><a href="majors.html">专业介绍</a><a href="hotmajors.html">热门专业</a><a href="download.html">系统下载</a>
+  </nav>
+</div>
+
+<div class="center-page">
+  <div class="center-wrap">
+    <div class="steps" id="steps"></div>
+
+    <!-- 学校开设选科组合 -->
+    <div class="center-card">
+      <div class="section-head">
+        <span class="section-title">学校开设选科组合<span class="badge-must">必做</span></span>
+        <button class="save-btn" id="saveCombo">保存</button>
+      </div>
+      <div class="form-desc">请和所在学校班主任或者年级负责人确认学校选科设置</div>
+      <div class="combo-grid" id="comboGrid"></div>
+    </div>
+
+    <!-- 各科成绩录入 -->
+    <div class="center-card">
+      <div class="section-head">
+        <span class="section-title">各科成绩录入<span class="badge-must">必做</span></span>
+        <button class="save-btn" id="saveScore" disabled>保存</button>
+      </div>
+      <div class="form-desc">请如实填写各科的分数信息（建议采用最近最具参考价值的模拟考试成绩）</div>
+      <div class="score-grid" id="scoreGrid"></div>
+    </div>
+
+    <div class="center-card" style="text-align:right">
+      <div class="ps-text" id="statusText" style="text-align:left;margin-bottom:12px"></div>
+      <a class="btn-go" href="center.html" id="baseNextBtn" style="display:none">下一步</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">本网站不保存任何用户数据，请及时导出测试报告。 &nbsp;|&nbsp; <a href="selection.html">返回流程首页</a></div>
+
+<script src="js/data.js?v=11"></script>
+<script src="js/questions.js?v=11"></script>
+<script src="js/engine.js?v=11"></script>
+<script src="js/base.js?v=11"></script>
+</body>
+</html>
